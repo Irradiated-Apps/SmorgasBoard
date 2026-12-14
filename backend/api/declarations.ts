@@ -26,8 +26,10 @@ import express from "express";
 
 /** Ensures CORS only allows requests from these origins. */
 const allowedOrigins: string[] = [
-    "https://smorgasboard.irradiated.app/",
-    "https://smorgasboard.irradiated.app",
+    "https://smorgasboard.irradiated.dev/",
+    "https://smorgasboard.irradiated.dev",
+    "https://smorgasboard-nightly.irradiated.dev/",
+    "https://smorgasboard-nightly.irradiated.dev",
     "https://smorgasboard.vercel.app/",
     "https://smorgasboard.vercel.app",
     process.env.ORIGIN_URL ?? "",
