@@ -37,7 +37,7 @@ const _corsHandler = app.use(
             console.log("Allowed Origins:", allowedOrigins);
 
             // ? If there is no origin (Postman or similar), or if the origin is
-            // ? a valid one
+            // ? a valid one.
             if (!origin || allowedOrigins.includes(origin)) {
                 // ? Then everything is well, continue
                 callback(null, true);
