@@ -11,18 +11,19 @@
 
 /** File Header Delimiter. */
 
+// ! Get the dotenv configuration out of the way immediately
+import "dotenv/config";
+
 import type { SupabaseClient } from "./declarations.js";
 
 import {
+    allowedOrigins,
     cors,
     createClient,
-    dotenv,
     express,
     path,
     url,
 } from "./declarations.js";
-
-dotenv.config();
 
 const app = express();
 const port = 3003;
@@ -30,7 +31,23 @@ const port = 3003;
 /** Implements CORS to only allow the origins in {@link allowedOrigins}. */
 const _corsHandler = app.use(
     cors({
-        origin: process.env.ORIGIN_URL,
+        // eslint-disable-next-line jsdoc/require-jsdoc
+        origin: (origin, callback) => {
+            console.log("Incoming Origin:", JSON.stringify(origin));
+            console.log("Allowed Origins:", allowedOrigins);
+
+            // ? If there is no origin (Postman or similar), or if the origin is
+            // ? a valid one
+            if (!origin || allowedOrigins.includes(origin)) {
+                // ? Then everything is well, continue
+                callback(null, true);
+            } else {
+                // ? Otherwise, this isn't an allowed origin, so disallow the
+                // ? request.
+                callback(new Error(`Origin ${origin} not allowed by CORS`));
+            }
+        },
+        credentials: true,
     }),
 );
 
@@ -49,7 +66,7 @@ const supabase: SupabaseClient = createClient(
 );
 
 const __filename = url.fileURLToPath(import.meta.url);
-/** The current directory as a file path. */
+/** The current directory as a filepath. */
 const __dirname = path.dirname(__filename);
 
 app.use(express.json());
